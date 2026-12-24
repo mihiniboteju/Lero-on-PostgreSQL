@@ -1,0 +1,48 @@
+{
+  "model_dir": "/home/mini/bao/mihini/Lero-on-PostgreSQL/lero/feedback_1",
+  "group": 0,
+  "candidates": 7,
+  "rows": [
+    {
+      "index": 0,
+      "postgres_total_cost": 74293.88,
+      "lero_score": -3.856170539651528
+    },
+    {
+      "index": 1,
+      "postgres_total_cost": 74248.08,
+      "lero_score": 2.5598307327887317
+    },
+    {
+      "index": 2,
+      "postgres_total_cost": 74296.97,
+      "lero_score": -2.9554071044080215
+    },
+    {
+      "index": 3,
+      "postgres_total_cost": 65799.16,
+      "lero_score": 6.083476710445469
+    },
+    {
+      "index": 4,
+      "postgres_total_cost": 60191.71,
+      "lero_score": -2.97206442101263
+    },
+    {
+      "index": 5,
+      "postgres_total_cost": 60117.05,
+      "lero_score": -11.669748531343357
+    },
+    {
+      "index": 6,
+      "postgres_total_cost": 81725.15,
+      "lero_score": 3.695790461915269
+    }
+  ],
+  "pairs": 21,
+  "agree_with_cost": 14,
+  "disagree": 7,
+  "agreement_rate": 0.6666666666666666,
+  "lowest_score_index": 5,
+  "lowest_cost_index": 5
+}

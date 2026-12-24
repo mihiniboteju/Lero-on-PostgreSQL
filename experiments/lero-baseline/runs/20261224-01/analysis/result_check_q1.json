@@ -1,0 +1,18 @@
+{
+  "query": "q1",
+  "sql": "SELECT     MIN(cn.name) AS movie_company,     MIN(mi_idx.info) AS rating,     MIN(t.title) AS mainstream_movie FROM     company_name AS cn,     company_type AS ct,     info_type AS it1,     info_type AS it2,     movie_companies AS mc,     movie_info AS mi,     movie_info_idx AS mi_idx,     title AS t WHERE     cn.country_code = '[eg]'     AND ct.kind = 'production companies'     AND it1.info = 'admissions'     AND mi_idx.info > '10'     AND t.production_year between 1916     and 2009     AND t.id = mi.movie_id     AND t.id = mi_idx.movie_id     AND mi.info_type_id = it1.id     AND mi_idx.info_type_id = it2.id     AND t.id = mc.movie_id     AND ct.id = mc.company_type_id     AND cn.id = mc.company_id     AND mc.movie_id = mi.movie_id     AND mc.movie_id = mi_idx.movie_id     AND mi.movie_id = mi_idx.movie_id;",
+  "lero": {
+    "executor_ms": 591.443,
+    "planning_ms": 175.609,
+    "plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+    "plan_fingerprint": "bbb92ff44f2cf3633b3f82dd9892b38d7d0bdaa34aad110d55990f88a53a97fb"
+  },
+  "native": {
+    "executor_ms": 121.871,
+    "planning_ms": 2.167,
+    "plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+    "plan_fingerprint": "fa800c60e604811a748c3c7064cad8e2178cd2a912d61181a44999a76bdfd0be"
+  },
+  "same_plan": false,
+  "same_plan_fingerprint": false
+}

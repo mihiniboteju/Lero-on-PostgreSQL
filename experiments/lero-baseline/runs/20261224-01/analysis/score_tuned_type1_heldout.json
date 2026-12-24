@@ -1,0 +1,48 @@
+{
+  "model_dir": "/home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/models/lero_cost_tuned_type1",
+  "group": 0,
+  "candidates": 7,
+  "rows": [
+    {
+      "index": 0,
+      "postgres_total_cost": 74293.88,
+      "lero_score": 5.314280921714056
+    },
+    {
+      "index": 1,
+      "postgres_total_cost": 74248.08,
+      "lero_score": 6.880272997567418
+    },
+    {
+      "index": 2,
+      "postgres_total_cost": 74296.97,
+      "lero_score": 5.732794175562322
+    },
+    {
+      "index": 3,
+      "postgres_total_cost": 65799.16,
+      "lero_score": 6.429214872309003
+    },
+    {
+      "index": 4,
+      "postgres_total_cost": 60191.71,
+      "lero_score": 2.2493101748047595
+    },
+    {
+      "index": 5,
+      "postgres_total_cost": 60117.05,
+      "lero_score": 2.9469848605707916
+    },
+    {
+      "index": 6,
+      "postgres_total_cost": 81725.15,
+      "lero_score": 4.768711836628079
+    }
+  ],
+  "pairs": 21,
+  "agree_with_cost": 12,
+  "disagree": 9,
+  "agreement_rate": 0.5714285714285714,
+  "lowest_score_index": 4,
+  "lowest_cost_index": 5
+}

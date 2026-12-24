@@ -1,0 +1,2811 @@
+{
+  "query_name": "q1",
+  "sql": "SELECT     MIN(cn.name) AS movie_company,     MIN(mi_idx.info) AS rating,     MIN(t.title) AS mainstream_movie FROM     company_name AS cn,     company_type AS ct,     info_type AS it1,     info_type AS it2,     movie_companies AS mc,     movie_info AS mi,     movie_info_idx AS mi_idx,     title AS t WHERE     cn.country_code = '[eg]'     AND ct.kind = 'production companies'     AND it1.info = 'admissions'     AND mi_idx.info > '10'     AND t.production_year between 1916     and 2009     AND t.id = mi.movie_id     AND t.id = mi_idx.movie_id     AND mi.info_type_id = it1.id     AND mi_idx.info_type_id = it2.id     AND t.id = mc.movie_id     AND ct.id = mc.company_type_id     AND cn.id = mc.company_id     AND mc.movie_id = mi.movie_id     AND mc.movie_id = mi_idx.movie_id     AND mi.movie_id = mi_idx.movie_id;",
+  "model_dir": "/home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/models/lero_cost_model",
+  "model_loaded_at": {
+    "msg_type": "succ"
+  },
+  "foreground_request": {
+    "client_seconds": 0.4187934398651123,
+    "selected_total_cost": 54792.91,
+    "selected_plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Index Scan(movie_companies)[company_type_id_movie_companies] -> Index Scan(company_name)[company_name_pkey] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+    "selected_structure": [
+      {
+        "node": "Aggregate",
+        "relation": null,
+        "index": null,
+        "rows": 1,
+        "total_cost": 54792.91,
+        "startup_cost": 54792.9
+      },
+      {
+        "node": "Nested Loop",
+        "relation": null,
+        "index": null,
+        "rows": 294,
+        "total_cost": 54790.7,
+        "startup_cost": 2.14
+      },
+      {
+        "node": "Nested Loop",
+        "relation": null,
+        "index": null,
+        "rows": 294,
+        "total_cost": 54294.95,
+        "startup_cost": 2.14
+      },
+      {
+        "node": "Nested Loop",
+        "relation": null,
+        "index": null,
+        "rows": 138,
+        "total_cost": 54223.83,
+        "startup_cost": 1.72
+      },
+      {
+        "node": "Seq Scan",
+        "relation": "info_type",
+        "index": null,
+        "rows": 1,
+        "total_cost": 2.41,
+        "startup_cost": 0.0
+      },
+      {
+        "node": "Nested Loop",
+        "relation": null,
+        "index": null,
+        "rows": 15534,
+        "total_cost": 54027.24,
+        "startup_cost": 1.72
+      },
+      {
+        "node": "Nested Loop",
+        "relation": null,
+        "index": null,
+        "rows": 527,
+        "total_cost": 52972.21,
+        "startup_cost": 1.28
+      },
+      {
+        "node": "Nested Loop",
+        "relation": null,
+        "index": null,
+        "rows": 716,
+        "total_cost": 52601.1,
+        "startup_cost": 0.85
+      },
+      {
+        "node": "Nested Loop",
+        "relation": null,
+        "index": null,
+        "rows": 6522,
+        "total_cost": 49694.99,
+        "startup_cost": 0.43
+      },
+      {
+        "node": "Seq Scan",
+        "relation": "company_type",
+        "index": null,
+        "rows": 1,
+        "total_cost": 1.05,
+        "startup_cost": 0.0
+      },
+      {
+        "node": "Index Scan",
+        "relation": "movie_companies",
+        "index": "company_type_id_movie_companies",
+        "rows": 1304564,
+        "total_cost": 36648.3,
+        "startup_cost": 0.43
+      },
+      {
+        "node": "Index Scan",
+        "relation": "company_name",
+        "index": "company_name_pkey",
+        "rows": 1,
+        "total_cost": 0.45,
+        "startup_cost": 0.42
+      },
+      {
+        "node": "Index Scan",
+        "relation": "title",
+        "index": "title_pkey",
+        "rows": 1,
+        "total_cost": 0.52,
+        "startup_cost": 0.43
+      },
+      {
+        "node": "Index Scan",
+        "relation": "movie_info",
+        "index": "movie_id_movie_info",
+        "rows": 43,
+        "total_cost": 1.46,
+        "startup_cost": 0.43
+      },
+      {
+        "node": "Index Scan",
+        "relation": "movie_info_idx",
+        "index": "movie_id_movie_info_idx",
+        "rows": 2,
+        "total_cost": 0.49,
+        "startup_cost": 0.43
+      },
+      {
+        "node": "Materialize",
+        "relation": null,
+        "index": null,
+        "rows": 113,
+        "total_cost": 2.69,
+        "startup_cost": 0.0
+      },
+      {
+        "node": "Seq Scan",
+        "relation": "info_type",
+        "index": null,
+        "rows": 113,
+        "total_cost": 2.13,
+        "startup_cost": 0.0
+      }
+    ],
+    "selected_signature": "{'L': {'L': {'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'L': {'L': {'T': 'company_type'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'R': {'T': 'company_name'}, 'J': 'N'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'N'}}"
+  },
+  "planner_calls": {
+    "candidate_plans_produced": 35,
+    "samples": [
+      {
+        "sample": 0,
+        "score": 31.19379
+      },
+      {
+        "sample": 1,
+        "score": 31.19379
+      },
+      {
+        "sample": 2,
+        "score": 31.19379
+      },
+      {
+        "sample": 3,
+        "score": 31.19379
+      },
+      {
+        "sample": 4,
+        "score": 31.19379
+      },
+      {
+        "sample": 5,
+        "score": 22.988524
+      },
+      {
+        "sample": 6,
+        "score": 31.19379
+      },
+      {
+        "sample": 7,
+        "score": 28.56741
+      },
+      {
+        "sample": 8,
+        "score": 28.673126
+      },
+      {
+        "sample": 9,
+        "score": 22.988524
+      },
+      {
+        "sample": 10,
+        "score": 22.579403
+      },
+      {
+        "sample": 11,
+        "score": 31.19379
+      },
+      {
+        "sample": 12,
+        "score": 30.182753
+      },
+      {
+        "sample": 13,
+        "score": 31.19379
+      },
+      {
+        "sample": 14,
+        "score": 22.579403
+      },
+      {
+        "sample": 15,
+        "score": 23.783398
+      },
+      {
+        "sample": 16,
+        "score": 31.19379
+      },
+      {
+        "sample": 17,
+        "score": 37.753725
+      },
+      {
+        "sample": 18,
+        "score": 37.893338
+      },
+      {
+        "sample": 19,
+        "score": 23.783398
+      },
+      {
+        "sample": 20,
+        "score": 31.19379
+      },
+      {
+        "sample": 21,
+        "score": 31.19379
+      },
+      {
+        "sample": 22,
+        "score": 46.670122
+      },
+      {
+        "sample": 23,
+        "score": 40.143649
+      },
+      {
+        "sample": 24,
+        "score": 31.19379
+      },
+      {
+        "sample": 25,
+        "score": 18.703944
+      },
+      {
+        "sample": 26,
+        "score": 31.19379
+      },
+      {
+        "sample": 27,
+        "score": 54.848753
+      },
+      {
+        "sample": 28,
+        "score": 38.602817
+      },
+      {
+        "sample": 29,
+        "score": 18.703944
+      },
+      {
+        "sample": 30,
+        "score": 38.602817
+      },
+      {
+        "sample": 31,
+        "score": 31.19379
+      },
+      {
+        "sample": 32,
+        "score": 48.767328
+      },
+      {
+        "sample": 33,
+        "score": 31.19379
+      },
+      {
+        "sample": 34,
+        "score": 13.793507
+      }
+    ],
+    "server_selected_sample_index": 34
+  },
+  "server_candidates": 16,
+  "candidates": [
+    {
+      "candidate": 0,
+      "cardinality_settings": "2865.0 652282.0 131122.0 984842.0 76948576.0 5114599.0 1919366.0 31670152.0 10899779.0 724484.0 716.0 84495.0 5616.0 2108.0 19237137.0 1278649.0 479841.0 680958.0 280266.0 96458.0 5114599.0 31670152.0 724484.0 164473224.0 56606034.0 3762476.0 23297659.0 21116.0 1404.0 527.0 748.0 180603.0 62157.0 5616.0 4131.0 170240.0 41118291.0 14151503.0 1278649.0 940618.0 1455509.0 500936.0 280266.0 206173.0 164473214.0 3762476.0 23297659.0 120992193.0 187.0 45134.0 15534.0 1404.0 1033.0 1599.0 550.0 180603.0 132858.0 4131.0 363878.0 125234.0 41118291.0 30248037.0 940618.0 1455509.0 1070723.0 206173.0 120992186.0 400.0 138.0 45134.0 33202.0 1033.0 1599.0 1176.0 132858.0 363878.0 267681.0 30248037.0 1070723.0 400.0 294.0 33202.0 1176.0 267681.0 29.0",
+      "lero_score": 31.19379048009873,
+      "postgres_total_cost": 57422.38,
+      "plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 57422.38,
+          "startup_cost": 57422.37
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 29,
+          "total_cost": 57422.15,
+          "startup_cost": 1.72
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 56926.41,
+          "startup_cost": 1.72
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 138,
+          "total_cost": 56855.28,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 15534,
+          "total_cost": 56658.7,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 527,
+          "total_cost": 55603.67,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 716,
+          "total_cost": 55232.55,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2865,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.52,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.49,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Materialize",
+          "relation": null,
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.69,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 0.0
+        }
+      ],
+      "signature": "{'L': {'L': {'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'L': {'T': 'company_type'}, 'R': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'N'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 17,
+      "execution": {
+        "client_seconds": 1.4783570766448975,
+        "server_execution_ms": 1471.401,
+        "executed_plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 1,
+      "cardinality_settings": "2865.0 652282.0 131122.0 984842.0 76948576.0 5114599.0 1919366.0 31670152.0 10899779.0 724484.0 716.0 84495.0 5616.0 2108.0 19237137.0 1278649.0 479841.0 680958.0 280266.0 96458.0 5114599.0 31670152.0 724484.0 164473224.0 56606034.0 3762476.0 23297659.0 21116.0 1404.0 527.0 748.0 180603.0 62157.0 5616.0 4131.0 170240.0 41118291.0 14151503.0 1278649.0 940618.0 1455509.0 500936.0 280266.0 206173.0 164473214.0 3762476.0 23297659.0 120992193.0 187.0 45134.0 15534.0 1404.0 1033.0 1599.0 550.0 180603.0 132858.0 4131.0 363878.0 125234.0 41118291.0 30248037.0 940618.0 1455509.0 1070723.0 206173.0 120992186.0 400.0 138.0 45134.0 33202.0 1033.0 1599.0 1176.0 132858.0 363878.0 267681.0 30248037.0 1070723.0 40.0 29.0 3320.0 117.0 26768.0 294.0",
+      "lero_score": 22.98852408712133,
+      "postgres_total_cost": 56979.98,
+      "plan": "Aggregate -> Nested Loop -> Seq Scan(info_type) -> Materialize -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx]",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 56979.98,
+          "startup_cost": 56979.97
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 56977.77,
+          "startup_cost": 1.72
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Materialize",
+          "relation": null,
+          "index": null,
+          "rows": 29,
+          "total_cost": 56926.55,
+          "startup_cost": 1.72
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 29,
+          "total_cost": 56926.41,
+          "startup_cost": 1.72
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 138,
+          "total_cost": 56855.28,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 15534,
+          "total_cost": 56658.7,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 527,
+          "total_cost": 55603.67,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 716,
+          "total_cost": 55232.55,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2865,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.52,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.49,
+          "startup_cost": 0.43
+        }
+      ],
+      "signature": "{'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'L': {'T': 'company_type'}, 'R': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}}, 'J': 'N'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 17,
+      "execution": {
+        "client_seconds": 0.03694868087768555,
+        "server_execution_ms": 30.065,
+        "executed_plan": "Aggregate -> Nested Loop -> Seq Scan(info_type) -> Materialize -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx]",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 2,
+      "cardinality_settings": "2865.0 652282.0 131122.0 984842.0 76948576.0 5114599.0 1919366.0 31670152.0 10899779.0 724484.0 716.0 84495.0 5616.0 2108.0 19237137.0 1278649.0 479841.0 680958.0 280266.0 96458.0 5114599.0 31670152.0 724484.0 164473224.0 56606034.0 3762476.0 23297659.0 21116.0 1404.0 527.0 748.0 180603.0 62157.0 5616.0 4131.0 170240.0 41118291.0 14151503.0 1278649.0 940618.0 1455509.0 500936.0 280266.0 206173.0 164473214.0 3762476.0 23297659.0 120992193.0 187.0 45134.0 15534.0 1404.0 1033.0 1599.0 550.0 180603.0 132858.0 4131.0 363878.0 125234.0 41118291.0 30248037.0 940618.0 1455509.0 1070723.0 206173.0 120992186.0 400.0 138.0 45134.0 33202.0 1033.0 1599.0 1176.0 132858.0 363878.0 267681.0 30248037.0 1070723.0 40000.0 29400.0 3320200.0 117600.0 26768100.0 294.0",
+      "lero_score": 28.567410358274884,
+      "postgres_total_cost": 57012.23,
+      "plan": "Aggregate -> Hash Join -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Hash -> Seq Scan(info_type)",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 57012.23,
+          "startup_cost": 57012.22
+        },
+        {
+          "node": "Hash Join",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 57010.02,
+          "startup_cost": 5.27
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 29400,
+          "total_cost": 56926.41,
+          "startup_cost": 1.72
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 138,
+          "total_cost": 56855.28,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 15534,
+          "total_cost": 56658.7,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 527,
+          "total_cost": 55603.67,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 716,
+          "total_cost": 55232.55,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2865,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.52,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.49,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Hash",
+          "relation": null,
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 2.13
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 0.0
+        }
+      ],
+      "signature": "{'L': {'L': {'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'L': {'T': 'company_type'}, 'R': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'H'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 17,
+      "execution": {
+        "client_seconds": 0.035104990005493164,
+        "server_execution_ms": 28.081,
+        "executed_plan": "Aggregate -> Hash Join -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Hash -> Seq Scan(info_type)",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 3,
+      "cardinality_settings": "2865.0 652282.0 131122.0 984842.0 76948576.0 5114599.0 1919366.0 31670152.0 10899779.0 724484.0 716.0 84495.0 5616.0 2108.0 19237137.0 1278649.0 479841.0 680958.0 280266.0 96458.0 5114599.0 31670152.0 724484.0 164473224.0 56606034.0 3762476.0 23297659.0 21116.0 1404.0 527.0 748.0 180603.0 62157.0 5616.0 4131.0 170240.0 41118291.0 14151503.0 1278649.0 940618.0 1455509.0 500936.0 280266.0 206173.0 164473214.0 3762476.0 23297659.0 120992193.0 187.0 45134.0 15534.0 1404.0 1033.0 1599.0 550.0 180603.0 132858.0 4131.0 363878.0 125234.0 41118291.0 30248037.0 940618.0 1455509.0 1070723.0 206173.0 120992186.0 400.0 138.0 45134.0 33202.0 1033.0 1599.0 1176.0 132858.0 363878.0 267681.0 30248037.0 1070723.0 4000.0 2940.0 332020.0 11760.0 2676810.0 294.0",
+      "lero_score": 28.673125910306325,
+      "postgres_total_cost": 57398.62,
+      "plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Index Only Scan(info_type)[info_type_pkey]",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 57398.62,
+          "startup_cost": 57398.61
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 57396.4,
+          "startup_cost": 1.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2940,
+          "total_cost": 56926.41,
+          "startup_cost": 1.72
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 138,
+          "total_cost": 56855.28,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 15534,
+          "total_cost": 56658.7,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 527,
+          "total_cost": 55603.67,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 716,
+          "total_cost": 55232.55,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2865,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.52,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.49,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Only Scan",
+          "relation": "info_type",
+          "index": "info_type_pkey",
+          "rows": 1,
+          "total_cost": 0.16,
+          "startup_cost": 0.14
+        }
+      ],
+      "signature": "{'L': {'L': {'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'L': {'T': 'company_type'}, 'R': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'T': 'info_type'}, 'J': 'N'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 16,
+      "execution": {
+        "client_seconds": 0.04259514808654785,
+        "server_execution_ms": 36.855,
+        "executed_plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Index Only Scan(info_type)[info_type_pkey]",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 4,
+      "cardinality_settings": "2865.0 652282.0 131122.0 984842.0 76948576.0 5114599.0 1919366.0 31670152.0 10899779.0 724484.0 716.0 84495.0 5616.0 2108.0 19237137.0 1278649.0 479841.0 680958.0 280266.0 96458.0 5114599.0 31670152.0 724484.0 164473224.0 56606034.0 3762476.0 23297659.0 21116.0 1404.0 527.0 748.0 180603.0 62157.0 5616.0 4131.0 170240.0 41118291.0 14151503.0 1278649.0 940618.0 1455509.0 500936.0 280266.0 206173.0 164473214.0 3762476.0 23297659.0 120992193.0 187.0 45134.0 15534.0 1404.0 1033.0 1599.0 550.0 180603.0 132858.0 4131.0 363878.0 125234.0 41118291.0 30248037.0 940618.0 1455509.0 1070723.0 206173.0 120992186.0 40.0 13.0 4513.0 3320.0 103.0 159.0 117.0 13285.0 36387.0 26768.0 3024803.0 107072.0 400.0 294.0 33202.0 1176.0 267681.0 294.0",
+      "lero_score": 22.57940348692201,
+      "postgres_total_cost": 56673.4,
+      "plan": "Aggregate -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Index Only Scan(info_type)[info_type_pkey] -> Index Scan(movie_info)[movie_id_movie_info]",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 56673.4,
+          "startup_cost": 56673.39
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 56671.18,
+          "startup_cost": 1.87
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 33202,
+          "total_cost": 56253.75,
+          "startup_cost": 1.87
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 103,
+          "total_cost": 56047.54,
+          "startup_cost": 1.43
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 1033,
+          "total_cost": 55882.41,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 527,
+          "total_cost": 55603.67,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 716,
+          "total_cost": 55232.55,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2865,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.52,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.5,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Only Scan",
+          "relation": "info_type",
+          "index": "info_type_pkey",
+          "rows": 1,
+          "total_cost": 0.16,
+          "startup_cost": 0.14
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        }
+      ],
+      "signature": "{'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'L': {'L': {'L': {'T': 'company_type'}, 'R': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'T': 'info_type'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'J': 'N'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 16,
+      "execution": {
+        "client_seconds": 0.21733641624450684,
+        "server_execution_ms": 211.743,
+        "executed_plan": "Aggregate -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Index Only Scan(info_type)[info_type_pkey] -> Index Scan(movie_info)[movie_id_movie_info]",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 5,
+      "cardinality_settings": "2865.0 652282.0 131122.0 984842.0 76948576.0 5114599.0 1919366.0 31670152.0 10899779.0 724484.0 716.0 84495.0 5616.0 2108.0 19237137.0 1278649.0 479841.0 680958.0 280266.0 96458.0 5114599.0 31670152.0 724484.0 164473224.0 56606034.0 3762476.0 23297659.0 21116.0 1404.0 527.0 748.0 180603.0 62157.0 5616.0 4131.0 170240.0 41118291.0 14151503.0 1278649.0 940618.0 1455509.0 500936.0 280266.0 206173.0 164473214.0 3762476.0 23297659.0 120992193.0 187.0 45134.0 15534.0 1404.0 1033.0 1599.0 550.0 180603.0 132858.0 4131.0 363878.0 125234.0 41118291.0 30248037.0 940618.0 1455509.0 1070723.0 206173.0 120992186.0 40000.0 13800.0 4513400.0 3320200.0 103300.0 159900.0 117600.0 13285800.0 36387800.0 26768100.0 3024803700.0 107072300.0 400.0 294.0 33202.0 1176.0 267681.0 294.0",
+      "lero_score": 30.182753440721484,
+      "postgres_total_cost": 57251.12,
+      "plan": "Aggregate -> Nested Loop -> Hash Join -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Hash -> Seq Scan(info_type) -> Index Scan(title)[title_pkey]",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 57251.12,
+          "startup_cost": 57251.11
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 57248.9,
+          "startup_cost": 5.26
+        },
+        {
+          "node": "Hash Join",
+          "relation": null,
+          "index": null,
+          "rows": 400,
+          "total_cost": 57063.26,
+          "startup_cost": 4.83
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 40000,
+          "total_cost": 56950.78,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 187,
+          "total_cost": 56855.34,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 21116,
+          "total_cost": 56588.98,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 716,
+          "total_cost": 55232.55,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2865,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.49,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Hash",
+          "relation": null,
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 2.13
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.46,
+          "startup_cost": 0.43
+        }
+      ],
+      "signature": "{'L': {'L': {'L': {'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'T': 'company_type'}, 'R': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'H'}, 'R': {'T': 'title'}, 'J': 'N'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 17,
+      "execution": {
+        "client_seconds": 0.2099759578704834,
+        "server_execution_ms": 202.036,
+        "executed_plan": "Aggregate -> Nested Loop -> Hash Join -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Hash -> Seq Scan(info_type) -> Index Scan(title)[title_pkey]",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 6,
+      "cardinality_settings": "2865.0 652282.0 131122.0 984842.0 76948576.0 5114599.0 1919366.0 31670152.0 10899779.0 724484.0 716.0 84495.0 5616.0 2108.0 19237137.0 1278649.0 479841.0 680958.0 280266.0 96458.0 5114599.0 31670152.0 724484.0 164473224.0 56606034.0 3762476.0 23297659.0 21116.0 1404.0 527.0 748.0 180603.0 62157.0 5616.0 4131.0 170240.0 41118291.0 14151503.0 1278649.0 940618.0 1455509.0 500936.0 280266.0 206173.0 164473214.0 3762476.0 23297659.0 120992193.0 18.0 4513.0 1553.0 140.0 103.0 159.0 55.0 18060.0 13285.0 413.0 36387.0 12523.0 4111829.0 3024803.0 94061.0 145550.0 107072.0 20617.0 12099218.0 400.0 138.0 45134.0 33202.0 1033.0 1599.0 1176.0 132858.0 363878.0 267681.0 30248037.0 1070723.0 400.0 294.0 33202.0 1176.0 267681.0 294.0",
+      "lero_score": 23.783398447690793,
+      "postgres_total_cost": 56602.23,
+      "plan": "Aggregate -> Nested Loop -> Seq Scan(info_type) -> Hash Join -> Nested Loop -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Index Scan(movie_info)[movie_id_movie_info] -> Hash -> Seq Scan(info_type)",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 56602.23,
+          "startup_cost": 56602.22
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 56600.01,
+          "startup_cost": 5.27
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Hash Join",
+          "relation": null,
+          "index": null,
+          "rows": 33202,
+          "total_cost": 56182.57,
+          "startup_cost": 5.27
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 33202,
+          "total_cost": 56088.61,
+          "startup_cost": 1.72
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 103,
+          "total_cost": 55882.41,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 527,
+          "total_cost": 55603.67,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 716,
+          "total_cost": 55232.55,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2865,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.52,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.5,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Hash",
+          "relation": null,
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 2.13
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 0.0
+        }
+      ],
+      "signature": "{'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'L': {'L': {'L': {'T': 'company_type'}, 'R': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'H'}, 'J': 'N'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 17,
+      "execution": {
+        "client_seconds": 0.05350232124328613,
+        "server_execution_ms": 41.65,
+        "executed_plan": "Aggregate -> Nested Loop -> Seq Scan(info_type) -> Hash Join -> Nested Loop -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Index Scan(movie_info)[movie_id_movie_info] -> Hash -> Seq Scan(info_type)",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 7,
+      "cardinality_settings": "2865.0 652282.0 131122.0 984842.0 76948576.0 5114599.0 1919366.0 31670152.0 10899779.0 724484.0 716.0 84495.0 5616.0 2108.0 19237137.0 1278649.0 479841.0 680958.0 280266.0 96458.0 5114599.0 31670152.0 724484.0 164473224.0 56606034.0 3762476.0 23297659.0 21116.0 1404.0 527.0 748.0 180603.0 62157.0 5616.0 4131.0 170240.0 41118291.0 14151503.0 1278649.0 940618.0 1455509.0 500936.0 280266.0 206173.0 164473214.0 3762476.0 23297659.0 120992193.0 18700.0 4513400.0 1553400.0 140400.0 103300.0 159900.0 55000.0 18060300.0 13285800.0 413100.0 36387800.0 12523400.0 4111829100.0 3024803700.0 94061800.0 145550900.0 107072300.0 20617300.0 12099218600.0 400.0 138.0 45134.0 33202.0 1033.0 1599.0 1176.0 132858.0 363878.0 267681.0 30248037.0 1070723.0 400.0 294.0 33202.0 1176.0 267681.0 294.0",
+      "lero_score": 37.75372530160478,
+      "postgres_total_cost": 58654.94,
+      "plan": "Aggregate -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Hash Join -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Hash -> Seq Scan(info_type) -> Index Scan(movie_info)[movie_id_movie_info]",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 58654.94,
+          "startup_cost": 58654.93
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 58652.73,
+          "startup_cost": 5.26
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 33202,
+          "total_cost": 58235.29,
+          "startup_cost": 5.26
+        },
+        {
+          "node": "Hash Join",
+          "relation": null,
+          "index": null,
+          "rows": 1033,
+          "total_cost": 56167.28,
+          "startup_cost": 4.83
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 103300,
+          "total_cost": 55882.41,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 527,
+          "total_cost": 55603.67,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 716,
+          "total_cost": 55232.55,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2865,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.52,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.5,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Hash",
+          "relation": null,
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 2.13
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        }
+      ],
+      "signature": "{'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'L': {'L': {'L': {'T': 'company_type'}, 'R': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'H'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'J': 'N'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 17,
+      "execution": {
+        "client_seconds": 0.03411364555358887,
+        "server_execution_ms": 25.57,
+        "executed_plan": "Aggregate -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Hash Join -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Hash -> Seq Scan(info_type) -> Index Scan(movie_info)[movie_id_movie_info]",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 8,
+      "cardinality_settings": "2865.0 652282.0 131122.0 984842.0 76948576.0 5114599.0 1919366.0 31670152.0 10899779.0 724484.0 716.0 84495.0 5616.0 2108.0 19237137.0 1278649.0 479841.0 680958.0 280266.0 96458.0 5114599.0 31670152.0 724484.0 164473224.0 56606034.0 3762476.0 23297659.0 21116.0 1404.0 527.0 748.0 180603.0 62157.0 5616.0 4131.0 170240.0 41118291.0 14151503.0 1278649.0 940618.0 1455509.0 500936.0 280266.0 206173.0 164473214.0 3762476.0 23297659.0 120992193.0 1870.0 451340.0 155340.0 14040.0 10330.0 15990.0 5500.0 1806030.0 1328580.0 41310.0 3638780.0 1252340.0 411182910.0 302480370.0 9406180.0 14555090.0 10707230.0 2061730.0 1209921860.0 400.0 138.0 45134.0 33202.0 1033.0 1599.0 1176.0 132858.0 363878.0 267681.0 30248037.0 1070723.0 400.0 294.0 33202.0 1176.0 267681.0 294.0",
+      "lero_score": 37.893338164133695,
+      "postgres_total_cost": 57653.27,
+      "plan": "Aggregate -> Nested Loop -> Nested Loop -> Hash Join -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Hash -> Seq Scan(info_type) -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 57653.27,
+          "startup_cost": 57653.26
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 57651.06,
+          "startup_cost": 4.15
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 57155.31,
+          "startup_cost": 4.15
+        },
+        {
+          "node": "Hash Join",
+          "relation": null,
+          "index": null,
+          "rows": 138,
+          "total_cost": 57084.19,
+          "startup_cost": 3.72
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 155340,
+          "total_cost": 56658.7,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 527,
+          "total_cost": 55603.67,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 716,
+          "total_cost": 55232.55,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2865,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.52,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Hash",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 2.41
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.49,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Materialize",
+          "relation": null,
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.69,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 0.0
+        }
+      ],
+      "signature": "{'L': {'L': {'L': {'L': {'L': {'L': {'L': {'T': 'company_type'}, 'R': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'H'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'N'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 18,
+      "execution": {
+        "client_seconds": 0.028662443161010742,
+        "server_execution_ms": 21.162,
+        "executed_plan": "Aggregate -> Nested Loop -> Nested Loop -> Hash Join -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Hash -> Seq Scan(info_type) -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 9,
+      "cardinality_settings": "2865.0 652282.0 131122.0 984842.0 76948576.0 5114599.0 1919366.0 31670152.0 10899779.0 724484.0 716.0 84495.0 5616.0 2108.0 19237137.0 1278649.0 479841.0 680958.0 280266.0 96458.0 5114599.0 31670152.0 724484.0 164473224.0 56606034.0 3762476.0 23297659.0 2111600.0 140400.0 52700.0 74800.0 18060300.0 6215700.0 561600.0 413100.0 17024000.0 4111829100.0 1415150300.0 127864900.0 94061800.0 145550900.0 50093600.0 28026600.0 20617300.0 16447321400.0 376247600.0 2329765900.0 12099219300.0 187.0 45134.0 15534.0 1404.0 1033.0 1599.0 550.0 180603.0 132858.0 4131.0 363878.0 125234.0 41118291.0 30248037.0 940618.0 1455509.0 1070723.0 206173.0 120992186.0 400.0 138.0 45134.0 33202.0 1033.0 1599.0 1176.0 132858.0 363878.0 267681.0 30248037.0 1070723.0 400.0 294.0 33202.0 1176.0 267681.0 294.0",
+      "lero_score": 46.670121617787736,
+      "postgres_total_cost": 59226.52,
+      "plan": "Aggregate -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Hash Join -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Hash -> Seq Scan(info_type) -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info]",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 59226.52,
+          "startup_cost": 59226.51
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 59224.3,
+          "startup_cost": 5.26
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 33202,
+          "total_cost": 58806.86,
+          "startup_cost": 5.26
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 1033,
+          "total_cost": 56738.85,
+          "startup_cost": 4.83
+        },
+        {
+          "node": "Hash Join",
+          "relation": null,
+          "index": null,
+          "rows": 1404,
+          "total_cost": 55993.58,
+          "startup_cost": 4.4
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 140400,
+          "total_cost": 55607.67,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 716,
+          "total_cost": 55232.55,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2865,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.5,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Hash",
+          "relation": null,
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 2.13
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.52,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        }
+      ],
+      "signature": "{'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'L': {'L': {'L': {'T': 'company_type'}, 'R': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'H'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'J': 'N'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 17,
+      "execution": {
+        "client_seconds": 0.08793044090270996,
+        "server_execution_ms": 79.803,
+        "executed_plan": "Aggregate -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Hash Join -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Hash -> Seq Scan(info_type) -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info]",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 10,
+      "cardinality_settings": "2865.0 652282.0 131122.0 984842.0 76948576.0 5114599.0 1919366.0 31670152.0 10899779.0 724484.0 716.0 84495.0 5616.0 2108.0 19237137.0 1278649.0 479841.0 680958.0 280266.0 96458.0 5114599.0 31670152.0 724484.0 164473224.0 56606034.0 3762476.0 23297659.0 211160.0 14040.0 5270.0 7480.0 1806030.0 621570.0 56160.0 41310.0 1702400.0 411182910.0 141515030.0 12786490.0 9406180.0 14555090.0 5009360.0 2802660.0 2061730.0 1644732140.0 37624760.0 232976590.0 1209921930.0 187.0 45134.0 15534.0 1404.0 1033.0 1599.0 550.0 180603.0 132858.0 4131.0 363878.0 125234.0 41118291.0 30248037.0 940618.0 1455509.0 1070723.0 206173.0 120992186.0 400.0 138.0 45134.0 33202.0 1033.0 1599.0 1176.0 132858.0 363878.0 267681.0 30248037.0 1070723.0 400.0 294.0 33202.0 1176.0 267681.0 294.0",
+      "lero_score": 40.1436493963056,
+      "postgres_total_cost": 57822.36,
+      "plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Hash Join -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(movie_info)[movie_id_movie_info] -> Hash -> Seq Scan(info_type) -> Index Scan(title)[title_pkey] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 57822.36,
+          "startup_cost": 57822.35
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 57820.15,
+          "startup_cost": 4.15
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 57324.4,
+          "startup_cost": 4.15
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 138,
+          "total_cost": 57253.28,
+          "startup_cost": 3.72
+        },
+        {
+          "node": "Hash Join",
+          "relation": null,
+          "index": null,
+          "rows": 187,
+          "total_cost": 57166.49,
+          "startup_cost": 3.29
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 211160,
+          "total_cost": 56588.98,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 716,
+          "total_cost": 55232.55,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2865,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Hash",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 2.41
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.49,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Materialize",
+          "relation": null,
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.69,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 0.0
+        }
+      ],
+      "signature": "{'L': {'L': {'L': {'L': {'L': {'L': {'L': {'T': 'company_type'}, 'R': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'H'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'N'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 18,
+      "execution": {
+        "client_seconds": 0.03416728973388672,
+        "server_execution_ms": 21.047,
+        "executed_plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Hash Join -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(movie_info)[movie_id_movie_info] -> Hash -> Seq Scan(info_type) -> Index Scan(title)[title_pkey] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 11,
+      "cardinality_settings": "2865.0 652282.0 131122.0 984842.0 76948576.0 5114599.0 1919366.0 31670152.0 10899779.0 724484.0 71.0 8449.0 561.0 210.0 1923713.0 127864.0 47984.0 68095.0 28026.0 9645.0 511459.0 3167015.0 72448.0 16447322.0 5660603.0 376247.0 2329765.0 21116.0 1404.0 527.0 748.0 180603.0 62157.0 5616.0 4131.0 170240.0 41118291.0 14151503.0 1278649.0 940618.0 1455509.0 500936.0 280266.0 206173.0 164473214.0 3762476.0 23297659.0 120992193.0 187.0 45134.0 15534.0 1404.0 1033.0 1599.0 550.0 180603.0 132858.0 4131.0 363878.0 125234.0 41118291.0 30248037.0 940618.0 1455509.0 1070723.0 206173.0 120992186.0 400.0 138.0 45134.0 33202.0 1033.0 1599.0 1176.0 132858.0 363878.0 267681.0 30248037.0 1070723.0 400.0 294.0 33202.0 1176.0 267681.0 294.0",
+      "lero_score": 18.703944157182047,
+      "postgres_total_cost": 56289.29,
+      "plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 56289.29,
+          "startup_cost": 56289.28
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 56287.08,
+          "startup_cost": 1.72
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 55791.33,
+          "startup_cost": 1.72
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 138,
+          "total_cost": 55720.21,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 187,
+          "total_cost": 55633.42,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 21116,
+          "total_cost": 55367.06,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 71,
+          "total_cost": 55232.55,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2865,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.49,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Materialize",
+          "relation": null,
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.69,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 0.0
+        }
+      ],
+      "signature": "{'L': {'L': {'L': {'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'T': 'company_type'}, 'R': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'N'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 17,
+      "execution": {
+        "client_seconds": 0.03796887397766113,
+        "server_execution_ms": 31.459,
+        "executed_plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 12,
+      "cardinality_settings": "2865.0 652282.0 131122.0 984842.0 76948576.0 5114599.0 1919366.0 31670152.0 10899779.0 724484.0 71600.0 8449500.0 561600.0 210800.0 1923713700.0 127864900.0 47984100.0 68095800.0 28026600.0 9645800.0 511459900.0 3167015200.0 72448400.0 16447322400.0 5660603400.0 376247600.0 2329765900.0 21116.0 1404.0 527.0 748.0 180603.0 62157.0 5616.0 4131.0 170240.0 41118291.0 14151503.0 1278649.0 940618.0 1455509.0 500936.0 280266.0 206173.0 164473214.0 3762476.0 23297659.0 120992193.0 187.0 45134.0 15534.0 1404.0 1033.0 1599.0 550.0 180603.0 132858.0 4131.0 363878.0 125234.0 41118291.0 30248037.0 940618.0 1455509.0 1070723.0 206173.0 120992186.0 400.0 138.0 45134.0 33202.0 1033.0 1599.0 1176.0 132858.0 363878.0 267681.0 30248037.0 1070723.0 400.0 294.0 33202.0 1176.0 267681.0 294.0",
+      "lero_score": 54.848752886512614,
+      "postgres_total_cost": 59642.08,
+      "plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Hash Join -> Nested Loop -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Hash -> Seq Scan(company_type) -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 59642.08,
+          "startup_cost": 59642.07
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 59639.86,
+          "startup_cost": 2.79
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 59144.11,
+          "startup_cost": 2.79
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 138,
+          "total_cost": 59072.99,
+          "startup_cost": 2.36
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 15534,
+          "total_cost": 58876.4,
+          "startup_cost": 2.36
+        },
+        {
+          "node": "Hash Join",
+          "relation": null,
+          "index": null,
+          "rows": 527,
+          "total_cost": 57821.38,
+          "startup_cost": 1.92
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 210800,
+          "total_cost": 56680.68,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2865,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.52,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Hash",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 1.05
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.49,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Materialize",
+          "relation": null,
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.69,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 0.0
+        }
+      ],
+      "signature": "{'L': {'L': {'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'L': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'L': {'T': 'company_type'}}, 'J': 'H'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'N'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 18,
+      "execution": {
+        "client_seconds": 0.19564032554626465,
+        "server_execution_ms": 179.615,
+        "executed_plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Hash Join -> Nested Loop -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Hash -> Seq Scan(company_type) -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 13,
+      "cardinality_settings": "2865.0 652282.0 131122.0 984842.0 76948576.0 5114599.0 1919366.0 31670152.0 10899779.0 724484.0 7160.0 844950.0 56160.0 21080.0 192371370.0 12786490.0 4798410.0 6809580.0 2802660.0 964580.0 51145990.0 316701520.0 7244840.0 1644732240.0 566060340.0 37624760.0 232976590.0 21116.0 1404.0 527.0 748.0 180603.0 62157.0 5616.0 4131.0 170240.0 41118291.0 14151503.0 1278649.0 940618.0 1455509.0 500936.0 280266.0 206173.0 164473214.0 3762476.0 23297659.0 120992193.0 187.0 45134.0 15534.0 1404.0 1033.0 1599.0 550.0 180603.0 132858.0 4131.0 363878.0 125234.0 41118291.0 30248037.0 940618.0 1455509.0 1070723.0 206173.0 120992186.0 400.0 138.0 45134.0 33202.0 1033.0 1599.0 1176.0 132858.0 363878.0 267681.0 30248037.0 1070723.0 400.0 294.0 33202.0 1176.0 267681.0 294.0",
+      "lero_score": 38.60281679766991,
+      "postgres_total_cost": 58765.93,
+      "plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 58765.93,
+          "startup_cost": 58765.92
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 58763.71,
+          "startup_cost": 1.72
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 58267.96,
+          "startup_cost": 1.72
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 138,
+          "total_cost": 58196.84,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 15534,
+          "total_cost": 58000.25,
+          "startup_cost": 1.29
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 527,
+          "total_cost": 56945.23,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 21080,
+          "total_cost": 56680.68,
+          "startup_cost": 0.86
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 2865,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.52,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.49,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Materialize",
+          "relation": null,
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.69,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 0.0
+        }
+      ],
+      "signature": "{'L': {'L': {'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'T': 'company_type'}, 'R': {'L': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'R': {'T': 'title'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'N'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 17,
+      "execution": {
+        "client_seconds": 0.060662031173706055,
+        "server_execution_ms": 44.218,
+        "executed_plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 14,
+      "cardinality_settings": "286500.0 65228200.0 13112200.0 98484200.0 7694857600.0 511459900.0 191936600.0 3167015200.0 1089977900.0 72448400.0 716.0 84495.0 5616.0 2108.0 19237137.0 1278649.0 479841.0 680958.0 280266.0 96458.0 5114599.0 31670152.0 724484.0 164473224.0 56606034.0 3762476.0 23297659.0 21116.0 1404.0 527.0 748.0 180603.0 62157.0 5616.0 4131.0 170240.0 41118291.0 14151503.0 1278649.0 940618.0 1455509.0 500936.0 280266.0 206173.0 164473214.0 3762476.0 23297659.0 120992193.0 187.0 45134.0 15534.0 1404.0 1033.0 1599.0 550.0 180603.0 132858.0 4131.0 363878.0 125234.0 41118291.0 30248037.0 940618.0 1455509.0 1070723.0 206173.0 120992186.0 400.0 138.0 45134.0 33202.0 1033.0 1599.0 1176.0 132858.0 363878.0 267681.0 30248037.0 1070723.0 400.0 294.0 33202.0 1176.0 267681.0 294.0",
+      "lero_score": 48.76732807538469,
+      "postgres_total_cost": 58937.46,
+      "plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Hash Join -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Hash -> Seq Scan(company_type) -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 58937.46,
+          "startup_cost": 58937.45
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 58935.25,
+          "startup_cost": 2.79
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 58439.5,
+          "startup_cost": 2.79
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 138,
+          "total_cost": 58368.38,
+          "startup_cost": 2.36
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 15534,
+          "total_cost": 58171.79,
+          "startup_cost": 2.36
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 527,
+          "total_cost": 57116.76,
+          "startup_cost": 1.92
+        },
+        {
+          "node": "Hash Join",
+          "relation": null,
+          "index": null,
+          "rows": 716,
+          "total_cost": 56745.65,
+          "startup_cost": 1.49
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 286500,
+          "total_cost": 55195.69,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_name",
+          "index": null,
+          "rows": 258,
+          "total_cost": 5932.46,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_id_movie_companies",
+          "rows": 133,
+          "total_cost": 189.61,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Hash",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 1.05
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.52,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.49,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Materialize",
+          "relation": null,
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.69,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 0.0
+        }
+      ],
+      "signature": "{'L': {'L': {'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'L': {'L': {'T': 'company_name'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'R': {'L': {'T': 'company_type'}}, 'J': 'H'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'N'}}",
+      "same_structure_as_selected": false,
+      "selected_by_lero": false,
+      "plan_node_count": 18,
+      "execution": {
+        "client_seconds": 0.03554797172546387,
+        "server_execution_ms": 27.237,
+        "executed_plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Hash Join -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Hash -> Seq Scan(company_type) -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+        "executed_matches_planned": true
+      }
+    },
+    {
+      "candidate": 15,
+      "cardinality_settings": "28.0 6522.0 1311.0 9848.0 769485.0 51145.0 19193.0 316701.0 108997.0 7244.0 716.0 84495.0 5616.0 2108.0 19237137.0 1278649.0 479841.0 680958.0 280266.0 96458.0 5114599.0 31670152.0 724484.0 164473224.0 56606034.0 3762476.0 23297659.0 21116.0 1404.0 527.0 748.0 180603.0 62157.0 5616.0 4131.0 170240.0 41118291.0 14151503.0 1278649.0 940618.0 1455509.0 500936.0 280266.0 206173.0 164473214.0 3762476.0 23297659.0 120992193.0 187.0 45134.0 15534.0 1404.0 1033.0 1599.0 550.0 180603.0 132858.0 4131.0 363878.0 125234.0 41118291.0 30248037.0 940618.0 1455509.0 1070723.0 206173.0 120992186.0 400.0 138.0 45134.0 33202.0 1033.0 1599.0 1176.0 132858.0 363878.0 267681.0 30248037.0 1070723.0 400.0 294.0 33202.0 1176.0 267681.0 294.0",
+      "lero_score": 13.793507270690837,
+      "postgres_total_cost": 54792.91,
+      "plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Index Scan(movie_companies)[company_type_id_movie_companies] -> Index Scan(company_name)[company_name_pkey] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+      "structure": [
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "rows": 1,
+          "total_cost": 54792.91,
+          "startup_cost": 54792.9
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 54790.7,
+          "startup_cost": 2.14
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 294,
+          "total_cost": 54294.95,
+          "startup_cost": 2.14
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 138,
+          "total_cost": 54223.83,
+          "startup_cost": 1.72
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 2.41,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 15534,
+          "total_cost": 54027.24,
+          "startup_cost": 1.72
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 527,
+          "total_cost": 52972.21,
+          "startup_cost": 1.28
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 716,
+          "total_cost": 52601.1,
+          "startup_cost": 0.85
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "rows": 6522,
+          "total_cost": 49694.99,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "company_type",
+          "index": null,
+          "rows": 1,
+          "total_cost": 1.05,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_companies",
+          "index": "company_type_id_movie_companies",
+          "rows": 1304564,
+          "total_cost": 36648.3,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "company_name",
+          "index": "company_name_pkey",
+          "rows": 1,
+          "total_cost": 0.45,
+          "startup_cost": 0.42
+        },
+        {
+          "node": "Index Scan",
+          "relation": "title",
+          "index": "title_pkey",
+          "rows": 1,
+          "total_cost": 0.52,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info",
+          "index": "movie_id_movie_info",
+          "rows": 43,
+          "total_cost": 1.46,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Index Scan",
+          "relation": "movie_info_idx",
+          "index": "movie_id_movie_info_idx",
+          "rows": 2,
+          "total_cost": 0.49,
+          "startup_cost": 0.43
+        },
+        {
+          "node": "Materialize",
+          "relation": null,
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.69,
+          "startup_cost": 0.0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "info_type",
+          "index": null,
+          "rows": 113,
+          "total_cost": 2.13,
+          "startup_cost": 0.0
+        }
+      ],
+      "signature": "{'L': {'L': {'L': {'L': {'T': 'info_type'}, 'R': {'L': {'L': {'L': {'L': {'T': 'company_type'}, 'R': {'T': 'movie_companies'}, 'J': 'N'}, 'R': {'T': 'company_name'}, 'J': 'N'}, 'R': {'T': 'title'}, 'J': 'N'}, 'R': {'T': 'movie_info'}, 'J': 'N'}, 'J': 'N'}, 'R': {'T': 'movie_info_idx'}, 'J': 'N'}, 'R': {'L': {'T': 'info_type'}}, 'J': 'N'}}",
+      "same_structure_as_selected": true,
+      "selected_by_lero": false,
+      "plan_node_count": 17,
+      "execution": {
+        "client_seconds": 2.284815549850464,
+        "server_execution_ms": 2278.909,
+        "executed_plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Index Scan(movie_companies)[company_type_id_movie_companies] -> Index Scan(company_name)[company_name_pkey] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)",
+        "executed_matches_planned": true
+      }
+    }
+  ],
+  "counts": {
+    "server_candidates": 16,
+    "planner_calls": 35,
+    "unique_structures": 16,
+    "duplicate_samples": 19,
+    "training_executions": 0,
+    "foreground_selections": 1,
+    "candidates_executed": 16
+  },
+  "native_execution": {
+    "client_seconds": 0.019350767135620117,
+    "server_execution_ms": 15.991,
+    "plan": "Aggregate -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(info_type) -> Nested Loop -> Nested Loop -> Nested Loop -> Seq Scan(company_type) -> Nested Loop -> Seq Scan(company_name) -> Index Scan(movie_companies)[company_id_movie_companies] -> Index Scan(title)[title_pkey] -> Index Scan(movie_info)[movie_id_movie_info] -> Index Scan(movie_info_idx)[movie_id_movie_info_idx] -> Materialize -> Seq Scan(info_type)"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "config": {
+    "query_path": "/home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/sql/heldout.txt",
+    "host": "localhost",
+    "port": 5433,
+    "user": "lero",
+    "dbname": "job",
+    "repeats": 3,
+    "out": "/home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/analysis/native_heldout.json"
+  },
+  "queries": [
+    {
+      "query": "10a.sql",
+      "runs": [
+        {
+          "executor_ms": 559.425,
+          "planning_ms": 1.353,
+          "client_seconds": 0.5619547367095947,
+          "rows": 1,
+          "root_node": "Aggregate"
+        },
+        {
+          "executor_ms": 542.827,
+          "planning_ms": 1.895,
+          "client_seconds": 0.5459539890289307,
+          "rows": 1,
+          "root_node": "Aggregate"
+        },
+        {
+          "executor_ms": 544.798,
+          "planning_ms": 1.77,
+          "client_seconds": 0.5478596687316895,
+          "rows": 1,
+          "root_node": "Aggregate"
+        }
+      ],
+      "executor_ms_min": 542.827,
+      "executor_ms_median": 544.798,
+      "client_seconds_min": 0.5459539890289307
+    },
+    {
+      "query": "10b.sql",
+      "runs": [
+        {
+          "executor_ms": 335.804,
+          "planning_ms": 1.607,
+          "client_seconds": 0.3386192321777344,
+          "rows": 1,
+          "root_node": "Aggregate"
+        },
+        {
+          "executor_ms": 336.865,
+          "planning_ms": 1.62,
+          "client_seconds": 0.33972978591918945,
+          "rows": 1,
+          "root_node": "Aggregate"
+        },
+        {
+          "executor_ms": 334.766,
+          "planning_ms": 1.619,
+          "client_seconds": 0.3375728130340576,
+          "rows": 1,
+          "root_node": "Aggregate"
+        }
+      ],
+      "executor_ms_min": 334.766,
+      "executor_ms_median": 335.804,
+      "client_seconds_min": 0.3375728130340576
+    },
+    {
+      "query": "10c.sql",
+      "runs": [
+        {
+          "executor_ms": 3622.875,
+          "planning_ms": 1.733,
+          "client_seconds": 3.626009464263916,
+          "rows": 1,
+          "root_node": "Aggregate"
+        },
+        {
+          "executor_ms": 3417.043,
+          "planning_ms": 1.566,
+          "client_seconds": 3.419769287109375,
+          "rows": 1,
+          "root_node": "Aggregate"
+        },
+        {
+          "executor_ms": 3407.514,
+          "planning_ms": 1.496,
+          "client_seconds": 2.8117523193359375,
+          "rows": 1,
+          "root_node": "Aggregate"
+        }
+      ],
+      "executor_ms_min": 3407.514,
+      "executor_ms_median": 3417.043,
+      "client_seconds_min": 2.8117523193359375
+    },
+    {
+      "query": "11a.sql",
+      "runs": [
+        {
+          "executor_ms": 51.295,
+          "planning_ms": 2.564,
+          "client_seconds": 0.054938554763793945,
+          "rows": 1,
+          "root_node": "Aggregate"
+        },
+        {
+          "executor_ms": 32.115,
+          "planning_ms": 2.339,
+          "client_seconds": 0.0354611873626709,
+          "rows": 1,
+          "root_node": "Aggregate"
+        },
+        {
+          "executor_ms": 29.505,
+          "planning_ms": 2.543,
+          "client_seconds": 0.033100128173828125,
+          "rows": 1,
+          "root_node": "Aggregate"
+        }
+      ],
+      "executor_ms_min": 29.505,
+      "executor_ms_median": 32.115,
+      "client_seconds_min": 0.033100128173828125
+    }
+  ]
+}

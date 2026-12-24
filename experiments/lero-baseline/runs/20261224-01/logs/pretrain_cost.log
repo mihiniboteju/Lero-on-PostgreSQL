@@ -1,0 +1,115 @@
+training_type: 3
+training_data: /home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/corpus/cost_pairs_train.txt
+model_name: /home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/models/lero_cost_model
+pretrain_model_name: None
+rank_score_training_type: 0
+pre-training_pairwise
+RelType :  {'Aggregate', 'Index Only Scan', 'Bitmap Index Scan', 'Bitmap Heap Scan', 'Nested Loop', 'Seq Scan', 'Materialize', 'Index Scan', 'Hash', 'Merge Join', 'Hash Join'}
+Training data set size = 862
+input_feature_dim: 37
+Epoch 0 training loss: 0.6729813014662899
+Epoch 1 training loss: 0.6157628142272004
+Epoch 2 training loss: 0.512447727612819
+Epoch 3 training loss: 0.4097183935472303
+Epoch 4 training loss: 0.3360861657216606
+Epoch 5 training loss: 0.28088857517039467
+Epoch 6 training loss: 0.24217663125544614
+Epoch 7 training loss: 0.20025626656664897
+Epoch 8 training loss: 0.1939003324481494
+Epoch 9 training loss: 0.1826187130549298
+Epoch 10 training loss: 0.1611307958529669
+Epoch 11 training loss: 0.1788407028216148
+Epoch 12 training loss: 0.1769381592599679
+Epoch 13 training loss: 0.13768113634845894
+Epoch 14 training loss: 0.15186329963143522
+Epoch 15 training loss: 0.1209896301413756
+Epoch 16 training loss: 0.11599988559863163
+Epoch 17 training loss: 0.09557775148464558
+Epoch 18 training loss: 0.08609330965565946
+Epoch 19 training loss: 0.0786531382354656
+Epoch 20 training loss: 0.09169617879300263
+Epoch 21 training loss: 0.08851248895623902
+Epoch 22 training loss: 0.10897886503598526
+Epoch 23 training loss: 0.08074022626788023
+Epoch 24 training loss: 0.09785369479476928
+Epoch 25 training loss: 0.08999089466040353
+Epoch 26 training loss: 0.09169483178961058
+Epoch 27 training loss: 0.07432921508756536
+Epoch 28 training loss: 0.0671851963606287
+Epoch 29 training loss: 0.0731323868269679
+Epoch 30 training loss: 0.05760481912947213
+Epoch 31 training loss: 0.04997662112922203
+Epoch 32 training loss: 0.04764117851505701
+Epoch 33 training loss: 0.054598641484532195
+Epoch 34 training loss: 0.04533688267507984
+Epoch 35 training loss: 0.0588056175960192
+Epoch 36 training loss: 0.12015776142429836
+Epoch 37 training loss: 0.16843462583755042
+Epoch 38 training loss: 0.12120539577957892
+Epoch 39 training loss: 0.08562777591388597
+Epoch 40 training loss: 0.06544851898359191
+Epoch 41 training loss: 0.07083589776235182
+Epoch 42 training loss: 0.06147082274328497
+Epoch 43 training loss: 0.058641173334166886
+Epoch 44 training loss: 0.050244813226028875
+Epoch 45 training loss: 0.058059903787402285
+Epoch 46 training loss: 0.039696267450258504
+Epoch 47 training loss: 0.04076219926563068
+Epoch 48 training loss: 0.049398379712987016
+Epoch 49 training loss: 0.06869515521346785
+Epoch 50 training loss: 0.049940298604386535
+Epoch 51 training loss: 0.039079266899907296
+Epoch 52 training loss: 0.03394479923338813
+Epoch 53 training loss: 0.02793170133531674
+Epoch 54 training loss: 0.027626763106096373
+Epoch 55 training loss: 0.03180814727822867
+Epoch 56 training loss: 0.0387924620123527
+Epoch 57 training loss: 0.024481873440411337
+Epoch 58 training loss: 0.03712178061065486
+Epoch 59 training loss: 0.029461031678478165
+Epoch 60 training loss: 0.025020475437132237
+Epoch 61 training loss: 0.024830186624708792
+Epoch 62 training loss: 0.027097628238041484
+Epoch 63 training loss: 0.03079116837003787
+Epoch 64 training loss: 0.038332951206519424
+Epoch 65 training loss: 0.03333084494773443
+Epoch 66 training loss: 0.04053956387718395
+Epoch 67 training loss: 0.050534344362307214
+Epoch 68 training loss: 0.06570863758418978
+Epoch 69 training loss: 0.05342402575099022
+Epoch 70 training loss: 0.032315104580425746
+Epoch 71 training loss: 0.02965854691313521
+Epoch 72 training loss: 0.02449694779947034
+Epoch 73 training loss: 0.02958113180863417
+Epoch 74 training loss: 0.028572910864621857
+Epoch 75 training loss: 0.029977597758699934
+Epoch 76 training loss: 0.022037692035185314
+Epoch 77 training loss: 0.023676467381711103
+Epoch 78 training loss: 0.03457499294583751
+Epoch 79 training loss: 0.06504904204768575
+Epoch 80 training loss: 0.048509167106888795
+Epoch 81 training loss: 0.054838989097957216
+Epoch 82 training loss: 0.047457304237639775
+Epoch 83 training loss: 0.03288194443356278
+Epoch 84 training loss: 0.050969982319986076
+Epoch 85 training loss: 0.033213824763691384
+Epoch 86 training loss: 0.018927842990270564
+Epoch 87 training loss: 0.01274899102789801
+Epoch 88 training loss: 0.00901875220741896
+Epoch 89 training loss: 0.006500191561877984
+Epoch 90 training loss: 0.005749690487002375
+Epoch 91 training loss: 0.005878933535763692
+Epoch 92 training loss: 0.0050253277448531935
+Epoch 93 training loss: 0.004637687354422532
+Epoch 94 training loss: 0.0058205376828112465
+Epoch 95 training loss: 0.019591293350670884
+Epoch 96 training loss: 0.03849919862264233
+Epoch 97 training loss: 0.038891675538357796
+Epoch 98 training loss: 0.02457399181607064
+Epoch 99 training loss: 0.014571092677582399
+training time: 147.0559277534485 batch size: 64
+saving model...
+
+real	2m27.733s
+user	37m34.127s
+sys	1m6.012s

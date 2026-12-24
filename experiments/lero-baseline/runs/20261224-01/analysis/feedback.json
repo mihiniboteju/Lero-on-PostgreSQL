@@ -1,0 +1,198 @@
+{
+  "run_dir": "/home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01",
+  "chunks": [
+    {
+      "index": 0,
+      "queries": [
+        "q0",
+        "q1",
+        "q2",
+        "q3",
+        "q5"
+      ]
+    },
+    {
+      "index": 1,
+      "queries": [
+        "q7",
+        "q8",
+        "q9",
+        "q12",
+        "q14"
+      ]
+    }
+  ],
+  "files": {
+    "selected_log": {
+      "path": "/home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/logs/feedback/lero.log",
+      "records": 10
+    },
+    "exploratory_log": {
+      "path": "/home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/logs/feedback/lero.log_exploratory",
+      "records": 20
+    },
+    "training_file": {
+      "path": "/home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/logs/feedback/lero.log.training",
+      "exists": true
+    },
+    "error_files": []
+  },
+  "worker_success": {
+    "error_files": [],
+    "error_records": 0,
+    "selected_records": 10,
+    "exploratory_records": 20,
+    "queries_with_records": [
+      "q0",
+      "q1",
+      "q12",
+      "q14",
+      "q2",
+      "q3",
+      "q5",
+      "q7",
+      "q8",
+      "q9"
+    ]
+  },
+  "fit_commands": [
+    "cd ../ && python3.8 train.py --training_data /home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/logs/feedback/lero.log.training --model_name feedback_0 --training_type 1",
+    "cd ../ && python3.8 train.py --training_data /home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/logs/feedback/lero.log.training --model_name feedback_1 --training_type 1"
+  ],
+  "load_acknowledgements": [
+    "load_model {\"msg_type\": \"load\", \"model_path\": \"/home/mini/bao/mihini/Lero-on-PostgreSQL/lero/feedback_0\"}",
+    "load_model {\"msg_type\": \"load\", \"model_path\": \"/home/mini/bao/mihini/Lero-on-PostgreSQL/lero/feedback_1\"}"
+  ],
+  "driver_passes_pretrain_model": false,
+  "driver_uses_training_type": [
+    "1"
+  ],
+  "worked_pair": {
+    "query": "q0",
+    "plans": [
+      {
+        "total_cost": 78058.99,
+        "execution_ms": 148.313,
+        "planning_ms": null,
+        "plan": "Aggregate"
+      },
+      {
+        "total_cost": 74653.81,
+        "execution_ms": 186.224,
+        "planning_ms": null,
+        "plan": "Aggregate"
+      },
+      {
+        "total_cost": 65370.01,
+        "execution_ms": 193.332,
+        "planning_ms": null,
+        "plan": "Aggregate"
+      }
+    ],
+    "faster_label": "the first row (smaller measured Execution Time)",
+    "cost_label_would_pick": "the row with the smaller PostgreSQL Total Cost",
+    "cost_row": {
+      "total_cost": 65370.01,
+      "execution_ms": 193.332,
+      "planning_ms": null,
+      "plan": "Aggregate"
+    },
+    "exec_row": {
+      "total_cost": 78058.99,
+      "execution_ms": 148.313,
+      "planning_ms": null,
+      "plan": "Aggregate"
+    },
+    "cost_prefers_faster_plan": false
+  },
+  "cost_vs_execution": {
+    "pairs": 29,
+    "agree": 10,
+    "disagree": 19,
+    "agreement_rate": 0.3448275862068966
+  },
+  "heldout_logs": [
+    {
+      "path": "/home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/logs/feedback/lero.log_feedback_0",
+      "records": 4
+    },
+    {
+      "path": "/home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/logs/feedback/lero.log_feedback_1",
+      "records": 4
+    }
+  ],
+  "models": [
+    {
+      "path": "/home/mini/bao/mihini/Lero-on-PostgreSQL/lero/TreeConvolution",
+      "files": [
+        ".gitignore",
+        "COPYING",
+        "LICENSE",
+        "__pycache__",
+        "example.png",
+        "example.py",
+        "tcnn.py",
+        "test",
+        "util.py"
+      ],
+      "nn_weights_sha256": null
+    },
+    {
+      "path": "/home/mini/bao/mihini/Lero-on-PostgreSQL/lero/__pycache__",
+      "files": [
+        "card_picker.cpython-38.pyc",
+        "feature.cpython-38.pyc",
+        "model.cpython-38.pyc",
+        "train.cpython-38.pyc",
+        "utils.cpython-38.pyc"
+      ],
+      "nn_weights_sha256": null
+    },
+    {
+      "path": "/home/mini/bao/mihini/Lero-on-PostgreSQL/lero/feedback_0",
+      "files": [
+        "feature_generator",
+        "input_feature_dim",
+        "nn_weights"
+      ],
+      "nn_weights_sha256": "21e40e25b8dcfbd2e7994e3915491af418b901a21440fecd6339160d01f9f787"
+    },
+    {
+      "path": "/home/mini/bao/mihini/Lero-on-PostgreSQL/lero/feedback_1",
+      "files": [
+        "feature_generator",
+        "input_feature_dim",
+        "nn_weights"
+      ],
+      "nn_weights_sha256": "93067a489b6d3d2c22fa57494f855ffe18028312a414da0ba4c77ddbaa302526"
+    },
+    {
+      "path": "/home/mini/bao/mihini/Lero-on-PostgreSQL/lero/reproduce",
+      "files": [
+        "imdb_pw",
+        "stats_db.sql",
+        "stats_pw",
+        "test_query",
+        "tpch_pw",
+        "training_query"
+      ],
+      "nn_weights_sha256": null
+    },
+    {
+      "path": "/home/mini/bao/mihini/Lero-on-PostgreSQL/lero/test_script",
+      "files": [
+        "__pycache__",
+        "config.py",
+        "test.jpg",
+        "test.py",
+        "tpch_test.txt",
+        "tpch_train.txt",
+        "train.jpg",
+        "train_model.py",
+        "utils.py",
+        "visualization.ipynb"
+      ],
+      "nn_weights_sha256": null
+    }
+  ]
+}
