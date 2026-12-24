@@ -1,0 +1,70 @@
+{
+  "measured_queries": {
+    "q0": 3,
+    "q1": 3,
+    "q2": 3,
+    "q3": 3,
+    "q5": 3,
+    "q7": 3,
+    "q8": 3,
+    "q9": 3,
+    "q12": 3,
+    "q14": 3
+  },
+  "models": [
+    {
+      "model": "reproduce/imdb_pw",
+      "cost_pairs": 29,
+      "cost_agree": 11,
+      "cost_agreement_rate": 0.3793103448275862,
+      "exec_pairs": 30,
+      "exec_agree": 16,
+      "exec_agreement_rate": 0.5333333333333333
+    },
+    {
+      "model": "reproduce/stats_pw",
+      "cost_pairs": 29,
+      "cost_agree": 15,
+      "cost_agreement_rate": 0.5172413793103449,
+      "exec_pairs": 30,
+      "exec_agree": 10,
+      "exec_agreement_rate": 0.3333333333333333
+    },
+    {
+      "model": "reproduce/tpch_pw",
+      "cost_pairs": 29,
+      "cost_agree": 10,
+      "cost_agreement_rate": 0.3448275862068966,
+      "exec_pairs": 30,
+      "exec_agree": 15,
+      "exec_agreement_rate": 0.5
+    },
+    {
+      "model": "/home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/models/lero_cost_model",
+      "cost_pairs": 29,
+      "cost_agree": 27,
+      "cost_agreement_rate": 0.9310344827586207,
+      "exec_pairs": 30,
+      "exec_agree": 13,
+      "exec_agreement_rate": 0.43333333333333335
+    },
+    {
+      "model": "/home/mini/bao/mihini/Lero-on-PostgreSQL/experiments/lero-baseline/runs/20261224-01/models/lero_cost_tuned_type1",
+      "cost_pairs": 29,
+      "cost_agree": 11,
+      "cost_agreement_rate": 0.3793103448275862,
+      "exec_pairs": 30,
+      "exec_agree": 29,
+      "exec_agreement_rate": 0.9666666666666667
+    },
+    {
+      "model": "feedback_1",
+      "cost_pairs": 29,
+      "cost_agree": 11,
+      "cost_agreement_rate": 0.3793103448275862,
+      "exec_pairs": 30,
+      "exec_agree": 29,
+      "exec_agreement_rate": 0.9666666666666667
+    }
+  ]
+}

@@ -29,6 +29,7 @@ no other optimizer, no external planner. The Bao project's reserved 100-, 500- a
 | 10 | Two genuine upstream defects: a **segfault** when `lero_joinest_fname` names a missing file, and a **path-construction bug** in `train_model.py` that breaks any `--model_prefix` containing a slash. | 1, 6 |
 | 11 | On the 4 held-out queries Lero was **slower than native PostgreSQL on every query** (786/760/3 760/54 ms vs 543/335/3 408/30 ms). | 7 |
 | 12 | The two chunk checkpoints `feedback_0` and `feedback_1` produced **identical** held-out execution times — the update did not change the selected plan. | 6, 7 |
+| 13 | **The three shipped checkpoints do not behave like cost-pre-trained models.** Their feature normalizers contain an `Execution Time` key (only possible if the training plan JSONs carried execution times), and the in-domain `imdb_pw` reproduces the **cost** ordering on just 37.9 % of pairs — while the released type-3 path, run here, reproduces it on **93.1 %**. | 4, 9 |
 
 ---
 
@@ -121,6 +122,13 @@ cd "$L/lero" && python train.py --training_type 1 \
 # --- Stage 7: native comparison ---
 python "$L/experiments/lero-baseline/src/native_baseline.py" \
   --query-path "$RUN/sql/heldout.txt" --out "$RUN/analysis/native_heldout.json"
+
+# --- what did each checkpoint learn: cost order or execution-time order? ---
+cd "$L/lero" && python "$L/experiments/lero-baseline/src/check_checkpoint_kind.py" \
+  --logs "$RUN/logs/feedback/lero.log" "$RUN/logs/feedback/lero.log_exploratory" \
+  --models reproduce/imdb_pw reproduce/stats_pw reproduce/tpch_pw \
+           "$RUN/models/lero_cost_model" "$RUN/models/lero_cost_tuned_type1" feedback_1 \
+  --out "$RUN/analysis/checkpoint_kind.json"
 ```
 
 `$L` = the fork root, `$RUN` = `$L/experiments/lero-baseline/runs/20261224-01`,
@@ -139,10 +147,11 @@ python "$L/experiments/lero-baseline/src/native_baseline.py" \
 | `runs/20261224-01/analysis/trace_q1.json` | the traced query, candidate by candidate |
 | `runs/20261224-01/analysis/feedback.json` | feedback-run analysis, model lineage |
 | `runs/20261224-01/analysis/native_heldout.json` | native PostgreSQL held-out timings |
+| `runs/20261224-01/analysis/checkpoint_kind.json` | what each checkpoint learned: cost vs execution time |
 | `runs/20261224-01/analysis/result_check_q1.json` | Lero vs native result comparison |
 | `runs/20261224-01/models/{lero_cost_model,lero_cost_tuned_type1,feedback_0,feedback_1}` | checkpoints |
 | `runs/20261224-01/logs/feedback/` | released driver logs (selected, exploratory, grouped, held-out) |
-| `experiments/lero-baseline/src/` | the five helper scripts written for this study |
+| `experiments/lero-baseline/src/` | the six helper scripts written for this study |
 
 ---
 
@@ -203,16 +212,91 @@ i.e. **lower score = cheaper plan = selected**. The two halves are consistent.
 
 ### 5.1 What the release does and does not contain
 
-| Expected from the paper | Present in the release? |
-| --- | --- |
-| A synthetic plan generator | **No** |
-| A pre-training corpus (varying join orders, predicates, intermediate row counts, labelled from the cost model) | **No** |
-| A trained checkpoint | **Yes** — `imdb_pw`, `stats_pw`, `tpch_pw` (plus `stats_db.sql`) |
+The paper (§3.2, *Model Pre-training: Starting from Traditional Wisdom*)
+specifies pre-training precisely:
 
-The paper's §3.1–3.2 corpus is therefore **not reproducible from the release**.
-The corpus used here was **constructed locally**, and that difference is
-explicit: it is a *cost-labelled* corpus built from the authors' own released
-explorer, not the paper's synthetic corpus.
+> we pre-train the comparator model using the estimated costs of candidate
+> plans (without executing them) generated from a sample workload of queries
+> in an offline training stage … we could pre-train `PlanEmb(P)` purely
+> using synthetic workloads. Namely, we randomly generate a number of plans
+> with different join orders and predicates on different tables, and
+> featurize them as the training data; we also randomly set the cardinality
+> for each sub-plan of each plan and feed them into the native cost model
+> (without executing the plans) to derive the estimated plan costs as labels.
+
+The goal is that the 1-dim embedding `PlanEmb(P)` approximates the native
+`PlanCost(P)`, so Lero is **bootstrapped to behave like the native optimizer**
+at the start. §6.5 adds that pre-training takes ≈5 minutes and that a
+pre-trained comparator beats PostgreSQL after ~100 queries, against ~200 for a
+cold start.
+
+| Element of the paper's pre-training | In the release? |
+| --- | --- |
+| The **objective** — cost labels, pairwise loss | **Yes.** `train.py --training_type 3` (`training_pairwise(pretrain=True)`) labels each pair by the root `Total Cost`; `--training_type 4` offers cost-derived rank targets. Both are literally named "pre-training" in the released source. The pairwise BCE is the paper's Eq. (5) cross-entropy, with a 1-dim per-plan score. |
+| A **synthetic plan generator** (random join orders, predicates, per-sub-plan cardinalities) | **No.** Nothing resembling it exists — not in the working tree and **not in the repository's entire history** (3 commits; the only `random`/`shuffle` in the code is the DataLoader's `shuffle=True`). |
+| A **pre-training corpus** | **No.** Only three trained checkpoints and the `stats_db.sql` dump. |
+| A **documented configuration** to reproduce them | **No.** The README's ordinary demo calls **type 1** (the online stage), not type 3; the "Re-produce" section simply loads a shipped checkpoint. |
+| The **artifacts** themselves | **Yes** — `imdb_pw`, `stats_pw`, `tpch_pw` (plus `stats_db.sql`). |
+
+So the mechanism is present and the procedure is not: the paper's pre-training
+cannot be reproduced from the release, and the corpus used here was
+**constructed locally**, with that difference labelled explicitly. It is a
+*cost-labelled* corpus built from the authors' own released explorer, not the
+paper's synthetic corpus.
+
+### 5.1.1 Do the shipped checkpoints show the paper's pre-training?
+
+This is the decisive question, and the answer is **no**. Two independent
+lines of evidence.
+
+**(a) The feature normalizer.** `FeatureGenerator.fit` adds an
+`Execution Time` entry to the normalizer **only if** the training plan JSON
+contains an `Execution Time` field. A paper-conformant pre-training corpus
+(synthetic plans fed to the cost model, *without executing*) would therefore
+produce a normalizer with **no** such key. Inspection:
+
+| Checkpoint | `input_feature_dim` | normalizer keys | `Execution Time` key? |
+| --- | --- | --- | --- |
+| `imdb_pw` (upstream) | 39 | Execution Time, Plan Rows, Startup Cost, Total Cost | **yes** |
+| `stats_pw` (upstream) | 26 | Execution Time, Plan Rows, Startup Cost, Total Cost | **yes** |
+| `tpch_pw` (upstream) | 26 | Execution Time, Plan Rows, Startup Cost, Total Cost | **yes** |
+| `lero_cost_model` (type 3, this study) | 37 | Plan Rows, Startup Cost, Total Cost | **no** |
+| `feedback_1` (type 1, this study) | 37 | Execution Time, Plan Rows, Startup Cost, Total Cost | yes |
+
+The dimension also confirms the provenance: `dim = 18 + #relations`, giving 21
+relations for `imdb_pw` (IMDb), 8 for `stats_pw` (STATS) and 8 for `tpch_pw`
+(TPC-H).
+
+**(b) A functional test.** The feedback run's logs give, for each plan, its
+JSON, its PostgreSQL `Total Cost` **and** its measured `Execution Time` — so a
+checkpoint can be asked which ordering it actually learned
+(`src/check_checkpoint_kind.py`, 29 same-query pairs over the 10 training
+queries):
+
+| Checkpoint | agrees with **cost** order | agrees with **execution-time** order | reading |
+| --- | --- | --- | --- |
+| `imdb_pw` (upstream, in-domain) | 37.9 % | 53.3 % | **neither** |
+| `stats_pw` (upstream, out-of-domain) | 51.7 % | 33.3 % | neither |
+| `tpch_pw` (upstream, out-of-domain) | 34.5 % | 50.0 % | neither |
+| `lero_cost_model` (type 3, this study) | **93.1 %** | 43.3 % | **cost-pre-trained** |
+| `lero_cost_tuned_type1` (type 1 continuing it) | 37.9 % | **96.7 %** | execution-time trained |
+| `feedback_1` (type 1, this study) | 37.9 % | **96.7 %** | execution-time trained |
+
+The released type-3 path demonstrably **works**: fitted on a cost-only corpus
+here, it reproduces the cost ordering on 93.1 % of training pairs (71.5 % on
+held-out, §5.6). The shipped checkpoints do not show that behaviour.
+
+*Caveat:* `stats_pw` and `tpch_pw` are out-of-domain for these JOB queries, so
+their functional numbers are weak evidence and the normalizer argument (a)
+carries them. `imdb_pw` is the in-domain checkpoint and is the strongest
+single piece of evidence.
+
+This also bears on §8. The paper's own §6.5 warns that a **cold-start**
+comparator can be worse than PostgreSQL for its first ~200 queries. If the
+shipped checkpoints were fitted on execution-time labels rather than the
+paper's cost-based pre-training, the released demo effectively starts without
+the paper's bootstrap — consistent with Lero being slower than native on all
+four held-out queries here.
 
 ### 5.2 How the corpus was built
 
@@ -561,6 +645,7 @@ convergence, and it does not reproduce the paper's speedups.
 | 4 | The released feature set lists `Startup Cost` and `Total Cost`, but both are set to `None` in `AnalyzeJsonParser.extract_feature` | released `feature.py` | the network never sees cost — its only numeric features are `Plan Rows` and `Plan Width`. So the "cost-pre-trained" model cannot be re-deriving cost from the plan; it is learning from rows and width, with cost entering only through the label. |
 | 5 | The driver appends to the grouped training file instead of replacing it | released `test_script/utils.py` | later chunks silently re-fit on earlier chunks' data (15 → 30 pairs) |
 | 6 | `pool.apply_async` without `.get()` | released `test_script/train_model.py` | worker errors would not appear in the exit status; the `*_error` files are the only reliable signal |
+| 7 | The shipped checkpoints do not behave like the paper's cost-pre-trained models | released `reproduce/{imdb_pw,stats_pw,tpch_pw}` | Their normalizers carry an `Execution Time` key, which the paper's no-execution pre-training corpus cannot produce; `imdb_pw` reproduces the cost order on only 37.9 % of pairs, against 93.1 % for the type-3 path run here |
 
 ---
 
@@ -569,7 +654,9 @@ convergence, and it does not reproduce the paper's speedups.
 | Topic | Paper (VVLDB 16(3):1466) | Released code | Locally observed | Stage |
 | --- | --- | --- | --- | --- |
 | Pre-training corpus | Synthetic plan generator; varying join orders, predicates, intermediate row counts; labels from PostgreSQL's cost model, no execution | **Absent** — only three trained checkpoints | Corpus **constructed locally** from the released explorer; labels are real PostgreSQL `Total Cost`; **zero executions** | 4 |
+| Pre-training procedure | Random join orders/predicates, random per-sub-plan cardinalities, fed to the cost model without executing; `PlanEmb(P)` ≈ `PlanCost(P)` so Lero boots up like the native optimizer | **Objective present** (type 3 = cost labels, type 4 = cost-derived ranks); **generator, corpus and config absent** — in the working tree *and* in the repository's entire history | The **objective** was exercised (862 pairs, 147 s, 71.5 % held-out cost agreement). The paper's **procedure** is not reproducible from the release | 4, 5.1 |
 | Pre-training target | Cost-derived | type 3 = `Total Cost` pairs; type 4 = cost-derived ranks | **Type 3 confirmed**: label `1.0 iff Y1 >= Y2`, 430/432 balanced | 4 |
+| Shipped checkpoints | Should be the output of that pre-training | `imdb_pw`, `stats_pw`, `tpch_pw` | **They do not behave like cost-pre-trained models**: their normalizers carry an `Execution Time` key, and `imdb_pw` reproduces the cost order on only 37.9 % of pairs vs 93.1 % for the type-3 path run here | 4, 5.1.1 |
 | Pre-training time | ≈ 5 min (their benchmark setup) | 100 epochs, CPU | **147 s** for 862 pairs on 32 vCPU | 4 |
 | Model input | Plan tree features | 37-dim: node type one-hot + encoded relations + `Plan Rows` + `Plan Width` (cost columns are `None`) | Same; **cost never reaches the network as a feature**, only as a label | 4, 9 |
 | Rank learning | Learns the *rank* of plans | Pairwise BCE on `sigmoid(s1 − s2)` | Score is **high for the more expensive plan**; C selects the **smallest** score → lower = better, consistent | 4 |
@@ -631,6 +718,23 @@ lowest learned score *and* the lowest PostgreSQL cost — and that plan ran in
 about **1 400 ms**, against native PostgreSQL's **18 ms** on the same SQL.
 Roughly **80× slower**. A neighbouring candidate that Lero rejected would have
 run in **21 ms**.
+
+**One more thing worth knowing: the three checkpoints the authors ship do not
+appear to be cost-pre-trained at all.** The paper says pre-training must not
+execute anything, and its goal is that Lero boots up behaving like the native
+cost model. But the shipped `imdb_pw` model — the one for the IMDb workload,
+so the most relevant one — carries an `Execution Time` entry in its feature
+normalizer, which is only possible if the training data had execution times in
+it. And when I asked it to rank the plans I had measured, it matched the
+**cost** ordering on just **37.9 %** of pairs, against **93.1 %** for the
+type-3 cost path I ran here. In other words, the released demo appears to
+start from the *online* stage rather than the paper's cost-based bootstrap —
+and the paper's own §6.5 says a cold-start comparator can be worse than
+PostgreSQL for its first ~200 queries, which is consistent with what I
+measured. I should say this is inference from two signals, not proof: the
+normalizer argument is solid, and the functional test is strongest for
+`imdb_pw`; `stats_pw` and `tpch_pw` are for other schemas so their numbers
+are weak evidence.
 
 The feedback loop itself ran cleanly (both chunks, exit 0, no worker errors),
 but the published driver has two behaviours worth knowing about: it **fits
